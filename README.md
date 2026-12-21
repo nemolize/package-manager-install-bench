@@ -20,7 +20,7 @@ Options of `run.mjs`: `--scales small,large`, `--tools npm,bun`, `--reps 10`, `-
 - Each tool runs with its own `HOME` below the work directory: no user config leaks in, and deleting that directory is the cache reset.
 - Before each chain the runner waits for the CPU idle share to reach `--minidle` and records it as `idleBefore`.
 - One repetition runs a chain per tool: `clean`, `lockfile`, `script`, `add`, `remove`, `warm`, each step starting from the state the previous one left. A failed step discards the whole chain, which is rerun after a pause (up to 8 attempts); discards are recorded as `failure` lines.
-- `results/results.jsonl` holds the `small` run; it stopped in `medium` repetition 2 when a just-published `puppeteer-core` version returned 404, so only its `small` records are used. `results/results-medium-large.jsonl` holds the rerun of `medium` and `large` the same day.
+- `results/results.jsonl` holds the 2026-12-21 run of all six tools (bun 1.5.0). `results/results-bun144-control.jsonl` is a control run of bun 1.4.4 and npm made the same day. `results/2026-11-17/` holds the earlier run (bun 1.4.4): `results.jsonl` has the `small` run, which is the only part used; it stopped in `medium` repetition 2 when a just-published `puppeteer-core` version returned 404, and `results-medium-large.jsonl` is the rerun of `medium` and `large` the same day.
 
 ## Licenses
 
