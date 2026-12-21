@@ -16,7 +16,7 @@ from matplotlib.patches import Patch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "charts"
-SOURCES = {"small": "results/results.jsonl", "medium": "results/results-medium-large.jsonl", "large": "results/results-medium-large.jsonl"}
+SOURCES = {"small": "results/results.jsonl", "medium": "results/results.jsonl", "large": "results/results.jsonl"}
 SCALES = [("small", "小", 0.45), ("medium", "中", 0.22), ("large", "大", 0.0)]
 TOOLS = [
     ("npm", "npm", "#0072B2"),
