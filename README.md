@@ -7,7 +7,7 @@ npm install --prefix tools                       # pinned npm, pnpm, bun and yar
 npm install --prefix tools-berry                 # yarn Berry, kept apart: classic and Berry both install a `yarn` command
 node run.mjs --tools npm,pnpm,bun,yarn-classic,yarn-berry,yarn-berry-nm --work <dir outside the repo> --out results/results.jsonl
 node summarize.mjs results/results.jsonl         # median and min-max tables
-uv run --with matplotlib python make-charts.py   # one chart of all results -> charts/all.png (needs a font with Japanese glyphs)
+uv run --with matplotlib python make-charts.py   # one chart of the install scenarios -> charts/all.png (needs a font with Japanese glyphs)
 ```
 
 Run under the Node version in `.node-version` (the runner refuses any other). `yarn-berry` is Berry's default linker (PnP); `yarn-berry-nm` writes `nodeLinker: node-modules` into `.yarnrc.yml`. yarn classic reads every `.npmrc` and `.yarnrc`, and Berry every `.yarnrc.yml`, above its working directory, so `--work` needs a path with none of them on it (the runner refuses the yarn tools otherwise).
