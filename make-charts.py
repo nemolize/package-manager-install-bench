@@ -1,4 +1,4 @@
-"""Draw one chart of every result: a panel per scenario, bars grouped by tool and ordered small, medium, large.
+"""Draw one chart of the install results: a panel per install scenario, bars grouped by tool and ordered small, medium, large.
 
 uv run --with matplotlib python make-charts.py
 """
@@ -31,7 +31,6 @@ SCENARIOS = [
     ("lockfile only", lambda c: c["lockfile"]),
     ("warm cache", lambda c: c["warm"]),
     ("add then remove", lambda c: c["add"] + c["remove"]),
-    ("run one script", lambda c: c["script"]),
 ]
 
 plt.rcParams["font.family"] = ["Hiragino Sans GB", "Noto Sans CJK JP", "sans-serif"]
@@ -58,7 +57,7 @@ def main():
     for tool, name, color in TOOLS:
         for scale, mark, white in SCALES:
             rows.append((f"{name} {mark}", shade(color, white), tool, scale))
-    fig, axes = plt.subplots(2, 3, figsize=(14, 12.5))
+    fig, axes = plt.subplots(2, 2, figsize=(10, 13))
     for ax, (label, f) in zip(axes.flat, SCENARIOS):
         stats = []
         for _, _, tool, scale in rows:
@@ -89,13 +88,11 @@ def main():
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="x", color="#dddddd", lw=0.6)
         ax.set_axisbelow(True)
-    note = axes.flat[5]
-    note.axis("off")
-    note.text(0, 0.80, "棒：中央値（秒）\n線：最小から最大（10 回）\n小：three.js　中：pdf.js　大：Another Redis\n濃さが規模（薄い＝小、濃い＝大）\n\n場面ごとに横軸の長さが違います", fontsize=10, va="center", color="#222222", linespacing=1.7)
+    fig.text(0.01, 0.962, "棒：中央値（秒）　線：最小から最大（10 回）　小：three.js　中：pdf.js　大：Another Redis\n濃さが規模（薄い＝小、濃い＝大）。場面ごとに横軸の長さが違います", fontsize=10, va="top", color="#222222", linespacing=1.7)
     handles = [Patch(facecolor=shade("#555555", w), label=f"{mark}（{n}）") for (_, mark, w), n in zip(SCALES, ["three.js", "pdf.js", "Another Redis"])]
-    note.legend(handles=handles, loc="lower left", frameon=False, fontsize=10, title="規模の濃さ", title_fontsize=10, alignment="left")
-    fig.suptitle("インストール時間（ツールごとに 小・中・大 の順）", fontsize=13, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.legend(handles=handles, loc="lower center", ncols=3, frameon=False, fontsize=10)
+    fig.suptitle("インストール時間（ツールごとに 小・中・大 の順）", fontsize=13, x=0.01, y=0.99, ha="left")
+    fig.tight_layout(rect=(0, 0.025, 1, 0.925))
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "all.png", dpi=120, facecolor="white")
     print(OUT / "all.png")
